@@ -18,19 +18,27 @@ class Solution {
         if(root==null){
             return 0;
         }
-        if(root.left == null && root.right == null){
-    return 1;
-}
-if(root.left == null){
-            return minDepth(root.right) + 1;
+        Queue<TreeNode> q=new LinkedList<>();
+        q.add(root);
+        int depth=1;
+        while(!q.isEmpty()){
+            int size=q.size();
+            for(int i=0;i<size;i++){
+                   TreeNode curr=q.poll();
+                   if(curr.left==null && curr.right==null){
+                    return depth;
+                   }
+                   if(curr.left!=null){
+                    q.add(curr.left);
+                   }
+                   if(curr.right!=null){
+                    q.add(curr.right);
+                   }
+                
+            }
+            depth++;
+         
         }
-
-        if(root.right == null){
-            return minDepth(root.left) + 1;
-        }
-
-        int hl=minDepth(root.left);
-        int hr=minDepth(root.right);
-        return Math.min(hl,hr)+1;
+        return depth;
     }
 }
