@@ -1,50 +1,40 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
+
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
-          List<List<Integer>> list=new ArrayList<>();
-        if(root==null){
-           return list;
+
+        List<List<Integer>> ans = new ArrayList<>();
+
+        if(root == null){
+            return ans;
         }
-        
-        Queue<TreeNode> q=new LinkedList<>();
+
+        Queue<TreeNode> q = new LinkedList<>();
         q.add(root);
-        q.add(null);
-        List<Integer> list1=new ArrayList<>();
+
         while(!q.isEmpty()){
-            TreeNode curr=q.remove();
-            if(curr==null){
-                list.add(list1);
-                 list1 = new ArrayList<>();
-                if(q.isEmpty()){
-                    break;
-                }else{
-                    q.add(null);
-                }
-            }
-            else{
+
+            int size = q.size();
+
+            List<Integer> list1 = new ArrayList<>();
+
+            for(int i = 0; i < size; i++){
+
+                TreeNode curr = q.remove();
+
                 list1.add(curr.val);
-                if(curr.left!=null){
+
+                if(curr.left != null){
                     q.add(curr.left);
                 }
-                 if(curr.right!=null){
+
+                if(curr.right != null){
                     q.add(curr.right);
                 }
             }
+
+            ans.add(list1);
         }
-        return list;
+
+        return ans;
     }
 }
